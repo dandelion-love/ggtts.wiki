@@ -2,7 +2,7 @@
 
 ## Goal
 
-ggtts is the rendering engine for the Cantonese text-to-speech lab. It turns text into speech with neural codec language models, on ggml, in Rust, and it does so in a way that is reproducible, measurable, and trustworthy enough to build on.
+ggtts is a text-to-speech engine, written in Rust on ggml, that turns text into speech with neural codec language models. It is the rendering engine for the Cantonese text-to-speech lab, a project building Cantonese speech synthesis on Qwen3-TTS models trained on public-domain (CC-0) Common Voice data. It is built to be reproducible, measurable, and trustworthy enough to build on.
 
 The goal is a TTS engine you can use for real work and verify as you go:
 
@@ -51,6 +51,6 @@ The work falls into a few threads, drawn from the issues closed and planned:
 - **Parity.** Codec tokens exact, decoder audio within tolerance, across CPU and CUDA, and across model layouts. The ternary model differs between CPU and CUDA by design, and that difference is measured and recorded.
 - **Instruments.** More ways to measure a render: pitch, loudness, pauses, ASR error, and new instruments as the lab needs them. `ggtts-measure` makes the same measurements available on existing audio.
 - **Long-form rendering.** The story pipeline, chunking, judging, trimming, and levelling, so a book renders cleanly end to end.
-- **Model families.** Qwen3-TTS first, Kitten-TTS 2 alongside it, each as its own engine behind the same interface. A new family is a new engine crate, not a change to the core.
+- **Model families.** Qwen3-TTS first (Alibaba's open speech model), Kitten-TTS 2 alongside it (a small open speech model), each as its own engine behind the same interface. A new family is a new engine crate, not a change to the core.
 - **Bindings and embedding.** The C library, and the Kotlin and Python bindings, so other programs can render without running the command line tool.
 - **Distribution.** Default model files are downloaded once, verified by pinned hash, and cached. The release archives are smoked before they publish.
