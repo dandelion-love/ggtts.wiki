@@ -15,9 +15,9 @@ The goal is a TTS engine you can use for real work and verify as you go:
 
 We use ggtts for our own work, and that use drives its development. Three uses matter most:
 
-- **Experiments.** We render experimental models and checkpoints through ggtts, including models that are not yet released. A given model file always wins over the defaults, so an experiment can be rendered without changing the engine.
+- **Experiments.** We render experimental models and checkpoints through ggtts, including models that are not yet released. The reason is the instrument layers baked into the architecture: the measurement hooks built into the rendering pipeline. An experiment can observe a render and codify what it observed, and it can build and hook its own instruments in the same standardized way as the shipped ones. A given model file always wins over the defaults, so an experiment can be rendered without changing the engine.
 
-- **Listen tests.** We render the audio for blind listening tests through ggtts. Deterministic seeds mean a listening test can be reproduced, and instruments mean a render can be measured alongside being heard.
+- **Listen tests.** We render the audio for blind listening tests through ggtts. Deterministic seeds mean a listening test can be reproduced, and instruments mean a render can be measured alongside being heard. The codified output carries the metadata a test needs, which model, which seed, which text, and what the instruments measured, so the test can be analyzed upstream while the listener hears only the audio and stays blind.
 
 - **Ebook and audiobook output.** This is the general use case, and it comes last. A whole book rendered for a general audience is the test of whether the experiments and the development transfer to general use. A change that works in an experiment and passes a listen test has only been proven in the lab. If it cannot carry a full book cleanly, it has not transferred.
 
