@@ -15,9 +15,11 @@ The goal is a TTS engine you can use for real work and verify as you go:
 
 We use ggtts for our own work, and that use drives its development. Three uses matter most:
 
-- **Ebook and audiobook output.** The story pipeline renders long text to finished audio. If the pipeline cannot render a book cleanly, that is a bug in ggtts, not in the book.
 - **Experiments.** We render experimental models and checkpoints through ggtts, including models that are not yet released. A given model file always wins over the defaults, so an experiment can be rendered without changing the engine.
+
 - **Listen tests.** We render the audio for blind listening tests through ggtts. Deterministic seeds mean a listening test can be reproduced, and instruments mean a render can be measured alongside being heard.
+
+- **Ebook and audiobook output.** This is the general use case, and it comes last. A whole book rendered for a general audience is the test of whether the experiments and the development transfer to general use. A change that works in an experiment and passes a listen test has only been proven in the lab. If it cannot carry a full book cleanly, it has not transferred.
 
 When a real use finds a gap, it becomes work in ggtts. The speaker selection flag came from a lab issue where the default speaker could not render the current model. The instruments came from needing to measure renders rather than only hear them. The parity tests came from needing to trust that a render is what the model actually produced.
 
@@ -31,9 +33,9 @@ flowchart LR
     D --> E[Audio decoder]
     E --> F[Judge, trim, join]
     F --> G[Level, FLAC, manifest]
-    G --> H[Ebook and audiobook]
-    G --> I[Experiments]
-    G --> J[Listen tests]
+    G --> H[Experiments]
+    G --> I[Listen tests]
+    G --> J[Ebook and audiobook]
     C -.-> K[Trace and instruments]
     D -.-> L[Parity check]
     H --> M[Dogfood feedback]
